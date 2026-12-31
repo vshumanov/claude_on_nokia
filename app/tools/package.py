@@ -4,7 +4,7 @@ Deterministic MIDlet packaging: JAR first, then JAD from the final JAR.
 
   package.py app.properties CLASSES_DIR DIST_DIR [LOCAL_PROPERTIES [RES_DIR [DEFLATED_DIR]]]
 
-AIKON differences: MIDlet-Description, one optional permission
+Heimdall differences: MIDlet-Description, one optional permission
 (MIDlet-Permissions-Opt: https), and an optional ClaudeS40-Gateway URL taken
 from an untracked app.local.properties. Secrets are never packaged.
 
@@ -56,8 +56,9 @@ def attributes(p, local):
     ]
     url = local.get("GATEWAY_URL", "")
     if url:
-        if not url.startswith("https://") or any(c in url for c in " \t\r\n"):
-            sys.exit("GATEWAY_URL must be a plain https:// URL")
+        # LAN-PoC fork also accepts http:// (plain HTTP to the Heimdall gateway).
+        if not (url.startswith("https://") or url.startswith("http://")) or any(c in url for c in " \t\r\n"):
+            sys.exit("GATEWAY_URL must be a plain http:// or https:// URL")
         attrs.append(("ClaudeS40-Gateway", url.rstrip("/")))
     for k, v in attrs:
         if not v.isascii():
@@ -68,7 +69,7 @@ def attributes(p, local):
 # Gammu sends files to Nokia phones in 2000-byte parts. A part whose USB
 # frame (14 request + 6 Phonet header + data bytes) is a multiple of 64
 # needs a zero-length packet that is never sent, so the phone waits until
-# the transfer times out (2026-10-02: AIKON.jar stuck twice at 142000 of
+# the transfer times out (2026-10-02: Heimdall.jar stuck twice at 142000 of
 # 142940 bytes: 940 + 20 = 15 x 64). Only the last part can be short.
 GAMMU_PART = 2000
 USB_PACKET = 64

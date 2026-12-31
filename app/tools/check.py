@@ -7,7 +7,7 @@ Verify a MIDlet JAR/JAD pair against app.properties and the target platform.
 MAPPING is ProGuard's -printmapping output (real name -> short name); the
 rules about Files/Pim/Rec/Cam use the real names.
 
-AIKON specifics: exact
+Heimdall specifics: exact
 name/file checks, only MIDlet-Permissions-Opt = Connector.https, no plain http:// URL in the classes, and a secret scan of every packaged
 byte. The optional JSR 75 APIs (FileConnection, PIM) may only be used by
 the classes Files and Pim, JSR 135 recording (RecordControl) only by Rec,
@@ -42,8 +42,8 @@ ALLOWED_ATTRS = {"Manifest-Version", "MIDlet-Name", "MIDlet-Vendor",
                  "MIDlet-Permissions-Opt", "ClaudeS40-Build", "ClaudeS40-Gateway",
                  "MIDlet-Jar-URL", "MIDlet-Jar-Size",
                  "Nokia-MIDlet-S60-Selection-Key-Compatibility"}
-EXPECTED_NAME = "AIKON"
-EXPECTED_FILE_BASE = "AIKON"
+EXPECTED_NAME = "Heimdall"
+EXPECTED_FILE_BASE = "Heimdall"
 ONLY_PERMISSION = "javax.microedition.io.Connector.https"
 # optional APIs and the only classes allowed to reference them:
 # JSR 75 (files, PIM) in Files/Pim, JSR 135 recording in Rec, camera in Cam
@@ -271,7 +271,7 @@ def main():
 
     jar_path = os.path.join(dist, p["FILE_BASE"] + ".jar")
     jad_path = os.path.join(dist, p["FILE_BASE"] + ".jad")
-    check("file names are AIKON.jar / AIKON.jad", p["FILE_BASE"] == EXPECTED_FILE_BASE)
+    check("file names are Heimdall.jar / Heimdall.jad", p["FILE_BASE"] == EXPECTED_FILE_BASE)
     z = zipfile.ZipFile(jar_path)
 
     check("JAR/ZIP integrity (testzip)", z.testzip() is None)
@@ -289,13 +289,13 @@ def main():
                     ("MicroEdition-Profile", "PROFILE")):
         check(f"{key} manifest = JAD = app.properties",
               mf.get(key) == jad.get(key) == p[pk], f"{mf.get(key)} / {jad.get(key)} / {p[pk]}")
-    check("MIDlet-Name is exactly 'AIKON'", mf.get("MIDlet-Name") == EXPECTED_NAME, mf.get("MIDlet-Name"))
+    check("MIDlet-Name is exactly 'Heimdall'", mf.get("MIDlet-Name") == EXPECTED_NAME, mf.get("MIDlet-Name"))
     icon = p.get("ICON", "")
     check("MIDlet-1 icon field matches app.properties ICON",
           mf.get("MIDlet-1", ",,").split(",")[1].strip() == icon, mf.get("MIDlet-1"))
     if icon:
         check("MIDlet icon present in JAR", icon.lstrip("/") in z.namelist(), icon)
-    check("MIDlet-1 display name is 'AIKON'",
+    check("MIDlet-1 display name is 'Heimdall'",
           mf.get("MIDlet-1", "").split(",")[0] == EXPECTED_NAME, mf.get("MIDlet-1"))
     check("MicroEdition-Configuration is CLDC-1.1", mf.get("MicroEdition-Configuration") == "CLDC-1.1")
     check("MicroEdition-Profile is MIDP-2.0", mf.get("MicroEdition-Profile") == "MIDP-2.0")
@@ -316,12 +316,16 @@ def main():
     check("no install-delete notify / push attributes", not bad, bad)
     check("no mandatory MIDlet-Permissions",
           "MIDlet-Permissions" not in mf and "MIDlet-Permissions" not in jad)
-    check("only optional permission is Connector.https",
-          mf.get("MIDlet-Permissions-Opt") == jad.get("MIDlet-Permissions-Opt") == ONLY_PERMISSION,
-          mf.get("MIDlet-Permissions-Opt"))
+    # This LAN-PoC fork also permits plain HTTP (Connector.http, http:// gateway)
+    # to pair with the server's PLAIN_HTTP mode. Upstream Heimdall is https-only.
+    opt = mf.get("MIDlet-Permissions-Opt")
+    check("optional permission is Connector.https (+ http in this LAN-PoC fork)",
+          opt == jad.get("MIDlet-Permissions-Opt")
+          and opt in (ONLY_PERMISSION, ONLY_PERMISSION + ",javax.microedition.io.Connector.http"),
+          opt)
     gw = jad.get("ClaudeS40-Gateway")
-    check("ClaudeS40-Gateway absent or https:// (never http)",
-          gw is None or gw.startswith("https://"), gw)
+    check("ClaudeS40-Gateway absent or http(s):// (LAN-PoC fork allows http)",
+          gw is None or gw.startswith("https://") or gw.startswith("http://"), gw)
     raw_jad = open(jad_path, "rb").read()
     check("JAD/manifest values are ASCII",
           raw_jad.isascii() and z.read("META-INF/MANIFEST.MF").isascii())
@@ -363,9 +367,11 @@ def main():
     check("mapping matches the JAR (every class has its real name)",
           all(c in real or c.startswith(pkg) for c in classes), mapping)
 
+    # LAN-PoC fork: Net.isHttps accepts the bare "http://" scheme prefix, so that
+    # literal is allowed; any http:// URL with a host baked in is still rejected.
     http_consts = sorted({u for c in classes.values() for u in c["cp_utf"]
-                          if "http://" in u})
-    check("no plain http:// URL in class constants (no HTTP fallback)",
+                          if "http://" in u and u != "http://"})
+    check("no plain http:// URL (with host) in class constants",
           not http_consts, http_consts)
 
     import re as _re

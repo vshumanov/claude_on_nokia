@@ -34,7 +34,7 @@ func selfSigned(t *testing.T, name string) *tls.Certificate {
 	return &tls.Certificate{Certificate: [][]byte{der}, PrivateKey: k}
 }
 
-const testJAD = "MIDlet-Name: AIKON\nMIDlet-Version: 1.2.3\nMIDlet-Jar-URL: AIKON.jar\nMIDlet-Jar-Size: 7\n"
+const testJAD = "MIDlet-Name: Heimdall\nMIDlet-Version: 1.2.3\nMIDlet-Jar-URL: Heimdall.jar\nMIDlet-Jar-Size: 7\n"
 
 // webEnv: a TLS listener with the phone certificate (CN=127.0.0.1), public
 // hosts example.test / www.example.test and downloads for m.example.test.
@@ -49,8 +49,8 @@ func webEnv(t *testing.T) (*tenv, string) {
 	dl := filepath.Join(dir, "download")
 	os.Mkdir(dl, 0o755)
 	os.WriteFile(filepath.Join(dl, "ca.cer"), []byte("not really DER"), 0o644)
-	os.WriteFile(filepath.Join(dl, "AIKON.jad"), []byte(testJAD), 0o644)
-	os.WriteFile(filepath.Join(dl, "AIKON.jar"), []byte("PK-jar!"), 0o644)
+	os.WriteFile(filepath.Join(dl, "Heimdall.jad"), []byte(testJAD), 0o644)
+	os.WriteFile(filepath.Join(dl, "Heimdall.jar"), []byte("PK-jar!"), 0o644)
 
 	e := newEnv(t, 10)
 	web, err := newWebSide(config{publicHosts: "example.test, WWW.example.test", phoneHost: "m.example.test",
@@ -113,21 +113,21 @@ func TestWebSide(t *testing.T) {
 	}
 	// the phone's browser on the phone host -> private certificate, download page and app
 	res, body, cert, err = get(t, addr, "m.example.test", "m.example.test", "GET", "/", tls.VersionTLS12)
-	if err != nil || cert.Subject.CommonName != "127.0.0.1" || !strings.Contains(body, "https://m.example.test/app/AIKON.jad") {
+	if err != nil || cert.Subject.CommonName != "127.0.0.1" || !strings.Contains(body, "https://m.example.test/app/Heimdall.jad") {
 		t.Fatalf("phone page: %v %q", err, body)
 	}
-	res, body, _, _ = get(t, addr, "m.example.test", "m.example.test", "GET", "/app/AIKON.jad", tls.VersionTLS12)
+	res, body, _, _ = get(t, addr, "m.example.test", "m.example.test", "GET", "/app/Heimdall.jad", tls.VersionTLS12)
 	// /health names the newest app and its JAD
 	_, body, _, _ = get(t, addr, "m.example.test", "m.example.test", "GET", "/health", tls.VersionTLS12)
-	if !strings.Contains(body, "\napp-version: 1.2.3\n") || !strings.Contains(body, "\napp-url: https://m.example.test/app/AIKON.jad\n") {
+	if !strings.Contains(body, "\napp-version: 1.2.3\n") || !strings.Contains(body, "\napp-url: https://m.example.test/app/Heimdall.jad\n") {
 		t.Fatalf("health: %q", body)
 	}
-	res, body, _, _ = get(t, addr, "m.example.test", "m.example.test", "GET", "/app/AIKON.jad", tls.VersionTLS12)
+	res, body, _, _ = get(t, addr, "m.example.test", "m.example.test", "GET", "/app/Heimdall.jad", tls.VersionTLS12)
 	if res.Header.Get("Content-Type") != "text/vnd.sun.j2me.app-descriptor" ||
-		!strings.Contains(body, "MIDlet-Jar-URL: https://m.example.test/app/AIKON.jar\n") || !strings.Contains(body, "MIDlet-Jar-Size: 7\n") {
+		!strings.Contains(body, "MIDlet-Jar-URL: https://m.example.test/app/Heimdall.jar\n") || !strings.Contains(body, "MIDlet-Jar-Size: 7\n") {
 		t.Fatalf("jad: %q %q", res.Header.Get("Content-Type"), body)
 	}
-	res, body, _, _ = get(t, addr, "m.example.test", "m.example.test", "GET", "/app/AIKON.jar", tls.VersionTLS12)
+	res, body, _, _ = get(t, addr, "m.example.test", "m.example.test", "GET", "/app/Heimdall.jar", tls.VersionTLS12)
 	if res.Header.Get("Content-Type") != "application/java-archive" || body != "PK-jar!" {
 		t.Fatalf("jar: %q", body)
 	}
@@ -140,7 +140,7 @@ func TestWebSide(t *testing.T) {
 	// a browser on a public host -> the public certificate and the web mux
 	for _, h := range []string{"example.test", "www.example.test"} {
 		res, body, cert, err = get(t, addr, h, h, "GET", "/", tls.VersionTLS13)
-		if err != nil || cert.Subject.CommonName != "example.test" || !strings.Contains(body, "<h1>AIKON</h1>") ||
+		if err != nil || cert.Subject.CommonName != "example.test" || !strings.Contains(body, "<h1>Heimdall</h1>") ||
 			res.Header.Get("Strict-Transport-Security") == "" || res.Header.Get("Content-Security-Policy") == "" {
 			t.Fatalf("web %s: %v %v %q", h, err, cert, body)
 		}
@@ -172,7 +172,7 @@ func TestPlainHTTPLanding(t *testing.T) {
 	}
 	w := do("m.example.test", "/")
 	if w.Code != 200 || !strings.Contains(w.Body.String(), "http://m.example.test/ca.cer") ||
-		!strings.Contains(w.Body.String(), "https://m.example.test/app/AIKON.jad") || !strings.Contains(w.Body.String(), "SHA-1: ") {
+		!strings.Contains(w.Body.String(), "https://m.example.test/app/Heimdall.jad") || !strings.Contains(w.Body.String(), "SHA-1: ") {
 		t.Fatalf("landing: %q", w.Body.String())
 	}
 	if b := w.Body.String(); !strings.Contains(b, "Save the certificate") || !strings.Contains(b, "the one on example.test") ||
@@ -184,7 +184,7 @@ func TestPlainHTTPLanding(t *testing.T) {
 	tw := httptest.NewRecorder()
 	h.ServeHTTP(tw, r)
 	if b := tw.Body.String(); !strings.Contains(b, "Sertifikayı kaydedin") || !strings.Contains(b, "example.test'dakiyle") ||
-		!strings.Contains(b, "AIKON'u indirin") || strings.Contains(b, "Save the") || tw.Header().Get("Vary") != "Accept-Language" {
+		!strings.Contains(b, "Heimdall'u indirin") || strings.Contains(b, "Save the") || tw.Header().Get("Vary") != "Accept-Language" {
 		t.Fatalf("turkish landing: %q", b)
 	}
 	// any language of the app, the first the browser asks for that we have; the list of languages on every page
@@ -192,7 +192,7 @@ func TestPlainHTTPLanding(t *testing.T) {
 	r.Header.Set("Accept-Language", "ja;q=1, es-MX;q=0.8, en;q=0.5")
 	ew := httptest.NewRecorder()
 	h.ServeHTTP(ew, r)
-	if b := ew.Body.String(); !strings.Contains(b, "Guardar el certificado") || !strings.Contains(b, "Descargar AIKON") ||
+	if b := ew.Body.String(); !strings.Contains(b, "Guardar el certificado") || !strings.Contains(b, "Descargar Heimdall") ||
 		!strings.Contains(b, "English · Türkçe · Español") || !strings.Contains(b, "Русский") {
 		t.Fatalf("spanish landing: %q", b)
 	}
@@ -204,7 +204,7 @@ func TestPlainHTTPLanding(t *testing.T) {
 	if w := do("m.example.test", "/ca.cer"); w.Code != 200 || w.Header().Get("Content-Type") != "application/x-x509-ca-cert" {
 		t.Fatalf("ca: %d", w.Code)
 	}
-	for _, p := range []string{"/v1/chat", "/health", "/app/AIKON.jar"} {
+	for _, p := range []string{"/v1/chat", "/health", "/app/Heimdall.jar"} {
 		if w := do("m.example.test", p); w.Code != 404 {
 			t.Fatalf("plain HTTP %s: %d", p, w.Code)
 		}

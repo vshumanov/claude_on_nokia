@@ -1,3 +1,29 @@
+# Heimdall — Claude on a Nokia Asha 210
+
+> **This is a fork of [AIKON](https://github.com/emir/AIKON) by Emir Karşıyakalı,
+> adapted for the Nokia Asha 210.** All credit for the original phone app and Go
+> server goes to the upstream project — this fork only stands on top of that work.
+>
+> **What this fork changes:**
+> - **Claude Code backend.** Instead of calling provider APIs with a key, the server
+>   shells out to the local `claude -p` CLI, so replies run on your Claude Code
+>   **subscription** — no API key (see [`server/claudecode.go`](server/claudecode.go)).
+> - **Plain-HTTP LAN mode** (`PLAIN_HTTP=1`): the phone talks to a gateway on your
+>   Mac/PC over local Wi-Fi — no public server, TLS or certificate. _Unencrypted;
+>   trusted-LAN toy use only._
+> - **Rebranded to "Heimdall"** with a gold Gjallarhorn app icon (drawn in
+>   [`app/tools/make_art.py`](app/tools/make_art.py)).
+> - Built and run against the **Nokia Asha 210** (Series 40, 320×240 QWERTY, Wi-Fi),
+>   alongside upstream's tested Nokia 6300 / E63.
+>
+> It is a weekend proof-of-concept, not a product. MIT licensed (see
+> [`LICENSE`](LICENSE)); the original copyright is retained. Internal identifiers
+> (Java package, Go module, `ClaudeS40-*` wire attributes) keep the upstream names.
+
+---
+
+_The original AIKON README follows._
+
 <h1><img src="docs/images/wordmark.png" alt="AIKON" width="420"></h1>
 
 > **Formerly Claude S40.** The project was called *Claude S40* up to phone

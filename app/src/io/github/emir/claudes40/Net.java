@@ -76,8 +76,16 @@ final class Net {
     private Net() {
     }
 
+    // This LAN-PoC fork also accepts plain http:// (unencrypted; trusted LAN
+    // only), to pair with the server's PLAIN_HTTP mode. Upstream Heimdall is
+    // https-only. The name is kept so every existing gateway-URL gate flips at
+    // once; it now means "a usable gateway URL", not strictly HTTPS.
     static boolean isHttps(String url) {
-        return url != null && url.startsWith("https://") && url.length() > 8;
+        if (url == null) {
+            return false;
+        }
+        return (url.startsWith("https://") && url.length() > 8)
+                || (url.startsWith("http://") && url.length() > 7);
     }
 
     static Result request(String url, String method, String auth, String body, String userAgent,

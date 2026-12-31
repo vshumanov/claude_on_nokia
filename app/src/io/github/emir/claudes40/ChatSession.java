@@ -324,7 +324,7 @@ final class ChatSession implements Runnable, Net.Listener {
         }
         String id = model.length() > 0 ? model : Models.startId();
         String n = Models.name(id);
-        return n.length() > 0 ? n : id.length() > 0 ? id : "AIKON";
+        return n.length() > 0 ? n : id.length() > 0 ? id : "Heimdall";
     }
 
     /** Switches this chat to another model from the next message on. */
@@ -784,7 +784,7 @@ final class ChatSession implements Runnable, Net.Listener {
             // gateway may have received it, so keep the id: "Tekrar dene"
             // gets the recorded result instead of a second paid call
             status = L.t("No reply");
-            note(KIND_ERROR, status, L.f("The relay got no answer from the AIKON server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.", st, ai()));
+            note(KIND_ERROR, status, L.f("The relay got no answer from the Heimdall server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.", st, ai()));
             canRetry = true;
             return false;
         }

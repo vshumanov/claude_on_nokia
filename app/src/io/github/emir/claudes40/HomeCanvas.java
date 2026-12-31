@@ -29,7 +29,7 @@ final class HomeCanvas extends Canvas implements CommandListener {
         L.t("Replies on the phone, offline"),
         L.t("Can we reach the server?"),
         L.t("Text size, look, sound, language"),
-        L.t("What is AIKON?"),
+        L.t("What is Heimdall?"),
         L.t("See you soon") };
 
     /**
@@ -159,9 +159,9 @@ final class HomeCanvas extends Canvas implements CommandListener {
         g.fillRect(0, 0, w, headH);
         g.setColor(Theme.border);
         g.drawLine(0, headH - 1, w, headH - 1);
-        int wh = Math.min(headH - 16, f.getHeight() + 2);
-        int ww = wh * 1051 / 244;
-        g.drawImage(Wordmark.get(ww, Theme.accent), MARGIN + 4, (headH - wh) / 2, Graphics.TOP | Graphics.LEFT);
+        g.setColor(Theme.accent);
+        g.setFont(f);
+        g.drawString("Heimdall", MARGIN + 4, (headH - f.getHeight()) / 2, Graphics.TOP | Graphics.LEFT);
 
         // rows
         int rowH = Math.max(f.getHeight() + sm.getHeight() + 6, 30);

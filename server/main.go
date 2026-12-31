@@ -1,4 +1,4 @@
-// Command claude-s40-server is the whole AIKON (formerly Claude S40) backend in one binary:
+// Command claude-s40-server is the whole Heimdall (formerly Claude S40) backend in one binary:
 //
 //	Nokia S40 phone --TLS 1.0+, RSA, own CA--> this server --HTTPS--> Claude API
 //
@@ -61,13 +61,21 @@ type config struct {
 	geminiEffort, geminiKeyFile         string
 	defaultModel                        string // DEFAULT_MODEL: a model id from MODELS, "" = the first
 	fallbacks, mock                     bool
-	reqLimit                            int
-	tokLimit                            int64
-	search                              bool
-	searchLimit                         int
-	searchMaxUses                       int
-	searchCountry, searchCity           string
-	searchTimezone                      string
+	// CLAUDE_CODE=1: route every reply through the local `claude` CLI on the
+	// user's Claude Code subscription instead of the Anthropic API — the whole
+	// point of this fork (see claudecode.go). No API key needed.
+	claudeCode                     bool
+	claudeCodeBin, claudeCodeModel string
+	// PLAIN_HTTP=1: serve the phone API over plain HTTP on `listen` instead of
+	// TLS (no cert/PKI). UNENCRYPTED — for a trusted-LAN toy PoC only.
+	plainHTTP                 bool
+	reqLimit                  int
+	tokLimit                  int64
+	search                    bool
+	searchLimit               int
+	searchMaxUses             int
+	searchCountry, searchCity string
+	searchTimezone            string
 	// voice messages: "off", "mock" or "openai"
 	transcribe, openAIKeyFile, sttModel string
 	transcribeLimit                     int
@@ -113,6 +121,10 @@ func loadConfig() config {
 	c.xaiKeyFile = env("XAI_API_KEY_FILE", "/run/secrets/xai_api_key")
 	c.geminiEffort = env("GEMINI_EFFORT", "low")
 	c.defaultModel = env("DEFAULT_MODEL", "")
+	c.claudeCode = env("CLAUDE_CODE", "0") == "1"
+	c.claudeCodeBin = env("CLAUDE_CODE_BIN", "claude")
+	c.claudeCodeModel = env("CLAUDE_CODE_MODEL", "") // "" = the CLI's own default model
+	c.plainHTTP = env("PLAIN_HTTP", "0") == "1"
 	c.geminiKeyFile = env("GEMINI_API_KEY_FILE", "/run/secrets/gemini_api_key")
 	c.mock = env("MOCK_ANTHROPIC", "0") == "1"
 	c.reqLimit = envInt("DAILY_REQUEST_LIMIT", 100)
@@ -168,6 +180,13 @@ func setupTranscribe(c config, st *store, m meter) (*transcribeService, audioCon
 // buildCatalog: the models from MODELS with their keys; with MOCK_ANTHROPIC=1
 // every model is a mock (no key needed, no network).
 func buildCatalog(c config, secret func(string) string) (*catalog, error) {
+	// CLAUDE_CODE=1 bypasses the MODELS / provider / API-key plumbing entirely:
+	// one model, served by the local `claude` CLI on the subscription.
+	if c.claudeCode {
+		m := newClaudeCodeModel(c.claudeCodeBin, c.claudeCodeModel)
+		m.allowSearch = c.search
+		return singleModel("claude-code", "Claude", m), nil
+	}
 	specs, err := parseModels(c.models)
 	if err != nil {
 		return nil, err
@@ -271,16 +290,19 @@ func main() {
 		log.Fatal(err)
 	}
 	srv.web = web
-	tlsCfg, err := phoneTLS(c.cert, c.key, web)
-	if err != nil {
-		log.Fatalf("tls: %v", err)
-	}
 	pub := &http.Server{
-		Addr: c.listen, Handler: srv.rootHandler(), TLSConfig: tlsCfg,
+		Addr: c.listen, Handler: srv.rootHandler(),
 		// a 1 MB photo over EDGE can take a minute or two to arrive
 		ReadHeaderTimeout: 30 * time.Second, ReadTimeout: 180 * time.Second, WriteTimeout: 240 * time.Second,
-		TLSNextProto: map[string]func(*http.Server, *tls.Conn, http.Handler){}, // HTTP/1.1 only
-		ErrorLog:     log.New(handshakeLog{}, "", 0),
+		ErrorLog: log.New(handshakeLog{}, "", 0),
+	}
+	if !c.plainHTTP {
+		tlsCfg, err := phoneTLS(c.cert, c.key, web)
+		if err != nil {
+			log.Fatalf("tls: %v", err)
+		}
+		pub.TLSConfig = tlsCfg
+		pub.TLSNextProto = map[string]func(*http.Server, *tls.Conn, http.Handler){} // HTTP/1.1 only
 	}
 	adm := &http.Server{Addr: c.adminListen, Handler: srv.adminMux(), ReadHeaderTimeout: 10 * time.Second}
 	go func() { log.Fatal(adm.ListenAndServe()) }()
@@ -293,7 +315,12 @@ func main() {
 		"models": modelIDs(models), "default_model": models.def().id, "mock": c.mock, "env": c.environment, "web_search": c.search, "search_limit": c.searchLimit,
 		"transcribe": c.transcribe, "stt_model": c.sttModel, "transcribe_limit": c.transcribeLimit,
 		"ffmpeg": srv.converter != nil, "image_limit": c.imageLimit,
-		"public_hosts": len(web.hosts), "downloads": web.download != "", "http": c.httpListen != ""})
+		"public_hosts": len(web.hosts), "downloads": web.download != "", "http": c.httpListen != "",
+		"plain_http": c.plainHTTP})
+	if c.plainHTTP {
+		logJSON(map[string]any{"evt": "warn", "msg": "PLAIN_HTTP: phone traffic is UNENCRYPTED; trusted-LAN toy use only"})
+		log.Fatal(pub.ListenAndServe())
+	}
 	log.Fatal(pub.ListenAndServeTLS("", ""))
 }
 
@@ -405,7 +432,7 @@ func knownPath(p string) bool {
 	switch p {
 	case "/health", "/echo", "/v1/chat", "/v1/more", "/v1/models", "/v1/conversations", "/v1/history", "/v1/delete",
 		"/v1/pin", "/v1/search", "/v1/transcribe", "/v1/image", "/v1/pair/start", "/v1/pair/claim", "/v1/lang",
-		"/admin/pair/approve", "/admin/devices", "/admin/devices/revoke", "/", "/ca.cer", "/app/AIKON.jad", "/app/AIKON.jar":
+		"/admin/pair/approve", "/admin/devices", "/admin/devices/revoke", "/", "/ca.cer", "/app/Heimdall.jad", "/app/Heimdall.jar":
 		return true
 	}
 	return extraPaths[p]
@@ -456,12 +483,12 @@ func (s *server) health(w http.ResponseWriter, r *http.Request) {
 		{"mock", s.cfg.mock}, {"web-search", s.cfg.search}, {"transcribe", s.transcriber != nil}, {"images", true}, {"time", time.Now().UTC().Format(time.RFC3339)}}
 	if v := s.web.appVersion(); v != "" {
 		// the newest app and where to get it (0.12.3+ phones offer the update)
-		f = append(f, kv{"app-version", v}, kv{"app-url", "https://" + s.web.phoneHostFor(r) + "/app/AIKON.jad"})
+		f = append(f, kv{"app-version", v}, kv{"app-url", "https://" + s.web.phoneHostFor(r) + "/app/Heimdall.jad"})
 	}
 	for _, add := range extraHealth {
 		f = append(f, add(s)...)
 	}
-	writeS40(w, 200, append(f, tlsFields(r)...), "AIKON server is running.")
+	writeS40(w, 200, append(f, tlsFields(r)...), "Heimdall server is running.")
 }
 
 func (s *server) echo(w http.ResponseWriter, r *http.Request) {

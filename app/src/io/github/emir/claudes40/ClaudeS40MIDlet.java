@@ -13,7 +13,7 @@ import javax.microedition.lcdui.TextField;
 import javax.microedition.midlet.MIDlet;
 
 /**
- * AIKON (formerly Claude S40): an AI chat client for Nokia Series 40
+ * Heimdall (formerly Claude S40): an AI chat client for Nokia Series 40
  * and Symbian S60 (QWERTY, e.g. E63) phones.
  * The package, class and RMS names keep the old name.
  *
@@ -357,7 +357,7 @@ public class ClaudeS40MIDlet extends MIDlet implements CommandListener {
     }
 
     String userAgent() {
-        return "AIKON/" + attr("MIDlet-Version");
+        return "Heimdall/" + attr("MIDlet-Version");
     }
 
     /** The home status asks for something (setup, an update, credits low or gone): shown in the accent colour. */
@@ -695,7 +695,7 @@ public class ClaudeS40MIDlet extends MIDlet implements CommandListener {
         if (v.length() == 0) {
             return;
         }
-        updateConfirm = TextPage.message(L.t("Update"), L.f("AIKON {0} will be downloaded. The phone asks to install it and AIKON closes; your settings and pairing are kept.", v));
+        updateConfirm = TextPage.message(L.t("Update"), L.f("Heimdall {0} will be downloaded. The phone asks to install it and Heimdall closes; your settings and pairing are kept.", v));
         updateConfirm.addCommand(updateYesCmd);
         updateConfirm.addCommand(resetNoCmd);
         updateConfirm.setCommandListener(this);
@@ -1049,7 +1049,7 @@ public class ClaudeS40MIDlet extends MIDlet implements CommandListener {
     }
 
     void info(String text, Displayable next) {
-        TextPage.notice(display, "AIKON", text, next);
+        TextPage.notice(display, "Heimdall", text, next);
     }
 
     /** The explanation behind a one-line note, titled with the note itself. */
@@ -1638,7 +1638,7 @@ public class ClaudeS40MIDlet extends MIDlet implements CommandListener {
         }
         about.append(null, L.t("AI chat for Nokia S40 and S60 phones."));
         about.append(null, L.t("Made by: ") + AUTHOR);
-        about.append(null, "github.com/emir/AIKON");
+        about.append(null, "github.com/emir/Heimdall");
         about.append(L.t("Platform"), prop("microedition.platform"));
         about.append(L.t("Voice recording"), (hasRecording() ? L.t("yes")
                 : L.t("no")) + " (" + prop("audio.encodings") + ")");

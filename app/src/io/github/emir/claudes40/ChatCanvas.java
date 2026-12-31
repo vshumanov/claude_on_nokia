@@ -1437,14 +1437,14 @@ final class ChatCanvas extends Canvas implements CommandListener, ChatSession.Vi
         Vector tips = new Vector();
         Text.wrap(L.t("[•] write"), Theme.small, w - 4 * PAD, tips);
         int textH = title.size() * Theme.bold.getHeight() + 4 + tips.size() * Theme.small.getHeight();
-        int ww = Math.min(w * 55 / 100, (vh - used - textH - 2 * PAD) * 3);
-        int wh = ww >= 24 ? Wordmark.height(ww) : 0;
+        int wh = (vh - used - textH - 2 * PAD) >= 48 ? Theme.bold.getHeight() : 0;
         int gap = wh > 0 ? Math.max(10, wh * 2 / 3) : 0;
         int y = Math.max(top + used + PAD, top + (vh - wh - gap - textH) / 2);
         int bottom = top + vh;
         if (wh > 0) {
-            int x0 = cx - ww / 2;
-            g.drawImage(Wordmark.get(ww, Theme.mix(Theme.bg, Theme.ink, 48)), x0, y, Graphics.TOP | Graphics.LEFT);
+            g.setFont(Theme.bold);
+            g.setColor(Theme.mix(Theme.bg, Theme.ink, 48));
+            g.drawString("Heimdall", cx, y, Graphics.TOP | Graphics.HCENTER);
             y += wh + gap;
         }
         g.setFont(Theme.bold);

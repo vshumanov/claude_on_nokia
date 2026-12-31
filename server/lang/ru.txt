@@ -1,4 +1,4 @@
-# AIKON UI, Russian (ru). Line: English key, TAB, translation.
+# Heimdall UI, Russian (ru). Line: English key, TAB, translation.
 To-do: 	Задача: 
 Calendar: 	Календарь: 
 Save	Сохранить
@@ -157,7 +157,7 @@ Messages can be at most {0} characters.	Максимум символов в с�
 HTTP {0}. Carrier network or wrong address?	HTTP {0}. Сеть оператора или неверный адрес?
 {0} declined	{0}: отказ
 {0} declined to answer this one. Ask differently or pick another model.	{0} не стал отвечать на это. Спроси иначе или выбери другую модель.
-The relay got no answer from the AIKON server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	Ретранслятор не получил ответ от сервера AIKON ({0}). 'Повтор' спрашивает про тот же запрос; он не отправляется в {1} дважды.
+The relay got no answer from the Heimdall server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	Ретранслятор не получил ответ от сервера Heimdall ({0}). 'Повтор' спрашивает про тот же запрос; он не отправляется в {1} дважды.
 Unknown result: the request may have reached {0}. Nothing was re-sent. Your draft is kept; sending it again is a new (paid) request.	Результат неизвестен: запрос мог дойти до {0}. Ничего не отправлялось повторно. Черновик сохранён; повторная отправка это новый (платный) запрос.
 Not enough credits for this message (balance: {0}).	Недостаточно кредитов для этого сообщения (баланс: {0}).
 The server's {0} API account is out of credits. Send again once it is topped up.	На API-аккаунте {0} на сервере закончились кредиты. Отправь снова после пополнения.
@@ -283,7 +283,7 @@ New version {0} · Update	Новая версия {0} · Обновить
 Credits low · {0} left	Мало кредитов · осталось {0}
 Ready · {0} credits	Готово · кредиты: {0}
 Ready · {0} left today	Готово · сегодня осталось: {0}
-AIKON {0} will be downloaded. The phone asks to install it and AIKON closes; your settings and pairing are kept.	Будет загружена AIKON {0}. Телефон предложит установить её, AIKON закроется; настройки и привязка сохранятся.
+Heimdall {0} will be downloaded. The phone asks to install it and Heimdall closes; your settings and pairing are kept.	Будет загружена Heimdall {0}. Телефон предложит установить её, Heimdall закроется; настройки и привязка сохранятся.
 Message {0}	Сообщение {0}
 Search the web and answer briefly: 	Найди в сети и ответь кратко: 
 Weather today and tomorrow in: 	Погода сегодня и завтра в городе: 
@@ -435,7 +435,7 @@ Start fresh	Начать заново
 Replies on the phone, offline	Ответы в телефоне, без сети
 Can we reach the server?	Есть связь с сервером?
 Text size, look, sound, language	Размер текста, вид, звук, язык
-What is AIKON?	Что такое AIKON?
+What is Heimdall?	Что такое Heimdall?
 See you soon	До скорой встречи
 Balance, add a code, buy	Баланс, добавить код, купить
 Select	Выбор
@@ -551,7 +551,7 @@ Yesterday	Вчера
 .	.
 The free trial works with {0} only, so this chat now uses it. Your message is kept as a draft: send it again. A credit code opens every model (main menu > Credits).	Бесплатная пробная версия работает только с {0}, поэтому этот чат теперь использует её. Сообщение сохранено как черновик: отправь его снова. Код кредитов открывает все модели (главное меню > Кредиты).
 Connecting	Подключение
-AIKON is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	AIKON подключается к своему серверу, это займёт несколько секунд. Если телефон спросит о доступе к сети, разреши его.
+Heimdall is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	Heimdall подключается к своему серверу, это займёт несколько секунд. Если телефон спросит о доступе к сети, разреши его.
 Buy a code	Купить код
 No code? Centre key: try for free, a few messages with one model.\n\nHave a code? Type its 16 digits with the number keys.	Нет кода? Центральная клавиша: попробовать бесплатно, несколько сообщений с одной моделью.\n\nЕсть код? Набери его 16 цифр цифровыми клавишами.
 Type the 16-digit credit code with the number keys.	Набери 16-значный код кредитов цифровыми клавишами.

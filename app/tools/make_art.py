@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Draws the AIKON mark (same geometry as Logo.java: a white "AK" monogram on a
-blue rounded square) with Pillow.
+Draws the Heimdall mark (a gold Gjallarhorn on a deep-blue rounded square) with
+Pillow. The horn is one filled polygon between two edge curves (HORN_L / HORN_R),
+the same integer per-1000 geometry the on-device Logo.java fills as a triangle
+strip.
 
   make_art.py icon OUT.png          46x48 MIDlet icon (transparent), packaged in the JAR
   make_art.py logo OUT.png [SIZE]   large logo for README / social posts
@@ -10,7 +12,8 @@ Supersampled 8x and downscaled for smooth edges. Deterministic output: the
 PNG is written here with Python's own zlib (level 9), not by Pillow, whose
 builds compress with different zlib code on different platforms (same
 pixels, other bytes: the JAR's checksum differed between a Mac and GitHub's
-Linux). zlib 1.2.12 (macOS) and 1.3 (Ubuntu 24.04) give the same bytes.
+Linux). The geometry is baked integer constants (no float math at build time),
+so a clean rebuild yields identical bytes.
 """
 import struct
 import sys
@@ -18,32 +21,37 @@ import zlib
 
 from PIL import Image, ImageDraw
 
-BLUE = (0x07, 0x40, 0xDE, 255)    # Logo.BLUE
-WHITE = (255, 255, 255, 255)
-TILE_H, RADIUS = 969, 190         # per 1000 of the width, as in Logo.java
-STROKES = [                       # polygons, per 1000 of the width (Logo.java)
-    [(41, 700), (174, 700), (474, 396), (474, 252)],               # A diagonal
-    [(381, 513), (474, 513), (474, 700), (381, 700)],              # short bar
-    [(494, 251), (587, 251), (587, 700), (494, 700)],              # stem
-    [(794, 251), (932, 251), (680, 496), (879, 700), (733, 700),   # K arms
-     (605, 575), (605, 435)],
-]
+DEEPBLUE = (0x0A, 0x1F, 0x44, 255)   # Logo.DEEPBLUE
+GOLD = (0xF2, 0xC4, 0x5A, 255)       # Logo.GOLD
+TILE_H, RADIUS = 969, 190            # per 1000 of the width, as in Logo.java
+
+# Gjallarhorn edges, per 1000 of the tile's width (top-left of the tile = 0,0),
+# fitted inside the tile with padding. Identical to Logo.java's HORN_L/HORN_R.
+HORN_L = [(337, 330), (364, 328), (390, 333), (413, 345), (432, 362), (449, 381),
+          (464, 402), (477, 424), (488, 448), (496, 474), (501, 500), (504, 527),
+          (504, 555), (501, 583), (495, 610), (486, 637), (474, 663), (460, 688),
+          (442, 712), (423, 733), (400, 753), (376, 771), (350, 785)]
+HORN_R = [(464, 92), (498, 130), (528, 168), (557, 204), (585, 241), (609, 279),
+          (628, 320), (644, 362), (655, 405), (661, 448), (663, 492), (660, 536),
+          (653, 578), (641, 620), (626, 660), (606, 697), (583, 733), (557, 765),
+          (527, 795), (495, 821), (461, 843), (424, 862), (387, 877)]
 
 
-def mark(draw, cx, cy, s, color=BLUE, ink=WHITE):
-    """Same geometry as Logo.draw(): s is the tile's width."""
+def mark(draw, x0, y0, s, bg=DEEPBLUE, ink=GOLD):
+    """The tile (width s) at origin (x0, y0) with the horn filled on top."""
     th = s * TILE_H / 1000
-    x0, y0 = cx - s / 2, cy - th / 2
-    draw.rounded_rectangle([x0, y0, x0 + s, y0 + th], radius=s * RADIUS / 1000, fill=color)
-    for poly in STROKES:
-        draw.polygon([(x0 + x * s / 1000, y0 + y * s / 1000) for x, y in poly], fill=ink)
+    draw.rounded_rectangle([x0, y0, x0 + s, y0 + th], radius=s * RADIUS / 1000, fill=bg)
+    poly = HORN_L + HORN_R[::-1]
+    draw.polygon([(x0 + x * s / 1000, y0 + y * s / 1000) for x, y in poly], fill=ink)
 
 
-def render(w, h, radius_frac, bg=(0, 0, 0, 0), ss=8):
-    """radius_frac: the mark's width as twice this fraction of the smaller side (as for the old spark)."""
-    big = Image.new("RGBA", (w * ss, h * ss), bg)
+def render(w, h, ss=8):
+    """A w x h RGBA image, the tile spanning the full width, centred vertically."""
+    big = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
-    mark(d, w * ss / 2, h * ss / 2, min(w, h) * ss * radius_frac * 2)
+    s = w * ss
+    th = s * TILE_H / 1000
+    mark(d, 0, (h * ss - th) / 2, s)
     return big.resize((w, h), Image.LANCZOS)
 
 
@@ -65,10 +73,10 @@ def write_png(img, out):
 def main():
     kind, out = sys.argv[1], sys.argv[2]
     if kind == "icon":
-        img = render(46, 48, 0.5)
+        img = render(46, 48)
     elif kind == "logo":
         size = int(sys.argv[3]) if len(sys.argv) > 3 else 512
-        img = render(size, size, 0.46)
+        img = render(size, size)
     else:
         sys.exit("usage: make_art.py icon|logo OUT [SIZE]")
     write_png(img, out)

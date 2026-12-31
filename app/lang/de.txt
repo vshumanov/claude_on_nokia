@@ -1,4 +1,4 @@
-# AIKON UI, German (de). Line: English key, TAB, translation.
+# Heimdall UI, German (de). Line: English key, TAB, translation.
 To-do: 	Aufgabe: 
 Calendar: 	Termin: 
 Save	Speichern
@@ -157,7 +157,7 @@ Messages can be at most {0} characters.	Nachrichten dürfen höchstens {0} Zeich
 HTTP {0}. Carrier network or wrong address?	HTTP {0}. Mobilfunknetz oder falsche Adresse?
 {0} declined	{0} lehnt ab
 {0} declined to answer this one. Ask differently or pick another model.	{0} hat die Antwort darauf abgelehnt. Frage anders oder wähle ein anderes Modell.
-The relay got no answer from the AIKON server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	Das Relay bekam keine Antwort vom AIKON-Server ({0}). 'Wiederholen' fragt dieselbe Anfrage ab; sie wird nicht zweimal an {1} gesendet.
+The relay got no answer from the Heimdall server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	Das Relay bekam keine Antwort vom Heimdall-Server ({0}). 'Wiederholen' fragt dieselbe Anfrage ab; sie wird nicht zweimal an {1} gesendet.
 Unknown result: the request may have reached {0}. Nothing was re-sent. Your draft is kept; sending it again is a new (paid) request.	Ergebnis unbekannt: Die Anfrage hat {0} vielleicht erreicht. Es wurde nichts erneut gesendet. Dein Entwurf bleibt erhalten; erneutes Senden ist eine neue (kostenpflichtige) Anfrage.
 Not enough credits for this message (balance: {0}).	Zu wenig Guthaben für diese Nachricht (Stand: {0}).
 The server's {0} API account is out of credits. Send again once it is topped up.	Das {0}-API-Konto des Servers hat kein Guthaben mehr. Sende erneut, sobald es aufgeladen ist.
@@ -283,7 +283,7 @@ New version {0} · Update	Neue Version {0} · Update
 Credits low · {0} left	Guthaben knapp · {0} übrig
 Ready · {0} credits	Bereit · {0} Guthaben
 Ready · {0} left today	Bereit · heute {0} übrig
-AIKON {0} will be downloaded. The phone asks to install it and AIKON closes; your settings and pairing are kept.	AIKON {0} wird heruntergeladen. Das Handy fragt nach der Installation und AIKON wird beendet; Einstellungen und Kopplung bleiben erhalten.
+Heimdall {0} will be downloaded. The phone asks to install it and Heimdall closes; your settings and pairing are kept.	Heimdall {0} wird heruntergeladen. Das Handy fragt nach der Installation und Heimdall wird beendet; Einstellungen und Kopplung bleiben erhalten.
 Message {0}	Nachricht {0}
 Search the web and answer briefly: 	Suche im Web und antworte kurz: 
 Weather today and tomorrow in: 	Wetter heute und morgen in: 
@@ -435,7 +435,7 @@ Start fresh	Neu beginnen
 Replies on the phone, offline	Antworten auf dem Handy, offline
 Can we reach the server?	Erreichen wir den Server?
 Text size, look, sound, language	Textgröße, Aussehen, Ton, Sprache
-What is AIKON?	Was ist AIKON?
+What is Heimdall?	Was ist Heimdall?
 See you soon	Bis bald
 Balance, add a code, buy	Stand, Code eingeben, kaufen
 Select	Wählen
@@ -551,7 +551,7 @@ Yesterday	Gestern
 .	.
 The free trial works with {0} only, so this chat now uses it. Your message is kept as a draft: send it again. A credit code opens every model (main menu > Credits).	Die Gratis-Testversion funktioniert nur mit {0}, daher nutzt dieser Chat es jetzt. Deine Nachricht bleibt als Entwurf erhalten: sende sie erneut. Ein Guthabencode schaltet alle Modelle frei (Hauptmenü > Guthaben).
 Connecting	Verbinde
-AIKON is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	AIKON verbindet sich mit seinem Server; das dauert ein paar Sekunden. Fragt das Telefon nach Netzzugriff, erlaube ihn.
+Heimdall is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	Heimdall verbindet sich mit seinem Server; das dauert ein paar Sekunden. Fragt das Telefon nach Netzzugriff, erlaube ihn.
 Buy a code	Code kaufen
 No code? Centre key: try for free, a few messages with one model.\n\nHave a code? Type its 16 digits with the number keys.	Kein Code? Mitteltaste: kostenlos testen, ein paar Nachrichten mit einem Modell.\n\nCode vorhanden? Tippe die 16 Ziffern mit den Zifferntasten.
 Type the 16-digit credit code with the number keys.	Tippe den 16-stelligen Guthabencode mit den Zifferntasten.

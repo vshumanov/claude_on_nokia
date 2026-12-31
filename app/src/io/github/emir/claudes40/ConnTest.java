@@ -161,7 +161,7 @@ final class ConnTest implements CommandListener, Runnable {
         int big = form.append(null, L.t("Connecting") + "...");
         form.setBig(big);
         form.setBusy(big, true);
-        form.append(null, L.t("AIKON is connecting to its server; this takes a few seconds. If the phone asks about "
+        form.append(null, L.t("Heimdall is connecting to its server; this takes a few seconds. If the phone asks about "
                 + "network access, allow it."));
         commands();
         d.setCurrent(form);

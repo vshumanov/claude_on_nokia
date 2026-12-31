@@ -1,4 +1,4 @@
-# AIKON UI, Indonesian (id). Line: English key, TAB, translation.
+# Heimdall UI, Indonesian (id). Line: English key, TAB, translation.
 To-do: 	Tugas: 
 Calendar: 	Kalender: 
 Save	Simpan
@@ -157,7 +157,7 @@ Messages can be at most {0} characters.	Pesan maksimal {0} karakter.
 HTTP {0}. Carrier network or wrong address?	HTTP {0}. Jaringan operator atau alamat salah?
 {0} declined	{0} menolak
 {0} declined to answer this one. Ask differently or pick another model.	{0} menolak menjawab ini. Tanyakan dengan cara lain atau pilih model lain.
-The relay got no answer from the AIKON server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	Relay tidak mendapat jawaban dari server AIKON ({0}). 'Coba lagi' menanyakan permintaan yang sama; tidak dikirim ke {1} dua kali.
+The relay got no answer from the Heimdall server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	Relay tidak mendapat jawaban dari server Heimdall ({0}). 'Coba lagi' menanyakan permintaan yang sama; tidak dikirim ke {1} dua kali.
 Unknown result: the request may have reached {0}. Nothing was re-sent. Your draft is kept; sending it again is a new (paid) request.	Hasil tak diketahui: permintaan mungkin sudah sampai ke {0}. Tidak ada yang dikirim ulang. Drafmu disimpan; mengirim lagi adalah permintaan baru (berbayar).
 Not enough credits for this message (balance: {0}).	Kredit tidak cukup untuk pesan ini (saldo: {0}).
 The server's {0} API account is out of credits. Send again once it is topped up.	Akun API {0} milik server kehabisan kredit. Kirim lagi setelah diisi ulang.
@@ -283,7 +283,7 @@ New version {0} · Update	Versi baru {0} · Perbarui
 Credits low · {0} left	Kredit menipis · sisa {0}
 Ready · {0} credits	Siap · {0} kredit
 Ready · {0} left today	Siap · sisa {0} hari ini
-AIKON {0} will be downloaded. The phone asks to install it and AIKON closes; your settings and pairing are kept.	AIKON {0} akan diunduh. Ponsel akan meminta memasangnya dan AIKON menutup; pengaturan dan pemasanganmu tetap tersimpan.
+Heimdall {0} will be downloaded. The phone asks to install it and Heimdall closes; your settings and pairing are kept.	Heimdall {0} akan diunduh. Ponsel akan meminta memasangnya dan Heimdall menutup; pengaturan dan pemasanganmu tetap tersimpan.
 Message {0}	Pesan {0}
 Search the web and answer briefly: 	Cari di web dan jawab singkat: 
 Weather today and tomorrow in: 	Cuaca hari ini dan besok di: 
@@ -435,7 +435,7 @@ Start fresh	Mulai baru
 Replies on the phone, offline	Balasan di ponsel, offline
 Can we reach the server?	Bisakah server dijangkau?
 Text size, look, sound, language	Ukuran teks, tampilan, suara, bahasa
-What is AIKON?	Apa itu AIKON?
+What is Heimdall?	Apa itu Heimdall?
 See you soon	Sampai jumpa
 Balance, add a code, buy	Saldo, tambah kode, beli
 Select	Pilih
@@ -551,7 +551,7 @@ Yesterday	Kemarin
 .	.
 The free trial works with {0} only, so this chat now uses it. Your message is kept as a draft: send it again. A credit code opens every model (main menu > Credits).	Uji coba gratis hanya bisa dengan {0}, jadi obrolan ini sekarang memakainya. Pesanmu disimpan sebagai draf: kirim lagi. Kode kredit membuka semua model (menu utama > Kredit).
 Connecting	Menghubungkan
-AIKON is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	AIKON sedang terhubung ke servernya; butuh beberapa detik. Jika ponsel meminta akses jaringan, izinkan.
+Heimdall is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	Heimdall sedang terhubung ke servernya; butuh beberapa detik. Jika ponsel meminta akses jaringan, izinkan.
 Buy a code	Beli kode
 No code? Centre key: try for free, a few messages with one model.\n\nHave a code? Type its 16 digits with the number keys.	Tidak punya kode? Tombol tengah: coba gratis, beberapa pesan dengan satu model.\n\nPunya kode? Ketik 16 digitnya dengan tombol angka.
 Type the 16-digit credit code with the number keys.	Ketik kode kredit 16 digit dengan tombol angka.

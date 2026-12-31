@@ -1,4 +1,4 @@
-# AIKON UI, Portuguese (pt). Line: English key, TAB, translation.
+# Heimdall UI, Portuguese (pt). Line: English key, TAB, translation.
 To-do: 	Tarefa: 
 Calendar: 	Agenda: 
 Save	Salvar
@@ -157,7 +157,7 @@ Messages can be at most {0} characters.	As mensagens podem ter no máximo {0} ca
 HTTP {0}. Carrier network or wrong address?	HTTP {0}. Rede da operadora ou endereço errado?
 {0} declined	{0} recusou
 {0} declined to answer this one. Ask differently or pick another model.	{0} recusou responder a esta. Pergunte de outro jeito ou escolha outro modelo.
-The relay got no answer from the AIKON server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	O relay não recebeu resposta do servidor AIKON ({0}). 'Repetir' pergunta sobre a mesma solicitação; ela não é enviada a {1} duas vezes.
+The relay got no answer from the Heimdall server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	O relay não recebeu resposta do servidor Heimdall ({0}). 'Repetir' pergunta sobre a mesma solicitação; ela não é enviada a {1} duas vezes.
 Unknown result: the request may have reached {0}. Nothing was re-sent. Your draft is kept; sending it again is a new (paid) request.	Resultado desconhecido: a solicitação pode ter chegado a {0}. Nada foi reenviado. Seu rascunho foi mantido; enviar de novo é uma nova solicitação (paga).
 Not enough credits for this message (balance: {0}).	Créditos insuficientes para esta mensagem (saldo: {0}).
 The server's {0} API account is out of credits. Send again once it is topped up.	A conta de API {0} do servidor está sem créditos. Envie de novo quando for recarregada.
@@ -283,7 +283,7 @@ New version {0} · Update	Nova versão {0} · Atualizar
 Credits low · {0} left	Poucos créditos · restam {0}
 Ready · {0} credits	Pronto · {0} créditos
 Ready · {0} left today	Pronto · restam {0} hoje
-AIKON {0} will be downloaded. The phone asks to install it and AIKON closes; your settings and pairing are kept.	O AIKON {0} será baixado. O celular pede para instalar e o AIKON fecha; suas configurações e o pareamento são mantidos.
+Heimdall {0} will be downloaded. The phone asks to install it and Heimdall closes; your settings and pairing are kept.	O Heimdall {0} será baixado. O celular pede para instalar e o Heimdall fecha; suas configurações e o pareamento são mantidos.
 Message {0}	Mensagem {0}
 Search the web and answer briefly: 	Busque na web e responda brevemente: 
 Weather today and tomorrow in: 	Clima hoje e amanhã em: 
@@ -435,7 +435,7 @@ Start fresh	Começar do zero
 Replies on the phone, offline	Respostas no celular, offline
 Can we reach the server?	Conseguimos alcançar o servidor?
 Text size, look, sound, language	Tamanho do texto, aparência, som, idioma
-What is AIKON?	O que é o AIKON?
+What is Heimdall?	O que é o Heimdall?
 See you soon	Até logo
 Balance, add a code, buy	Saldo, adicionar código, comprar
 Select	Selecionar
@@ -551,7 +551,7 @@ Yesterday	Ontem
 .	.
 The free trial works with {0} only, so this chat now uses it. Your message is kept as a draft: send it again. A credit code opens every model (main menu > Credits).	O teste grátis só funciona com {0}, então esta conversa agora usa ele. Sua mensagem fica como rascunho: envie de novo. Um código de créditos libera todos os modelos (menu principal > Créditos).
 Connecting	Conectando
-AIKON is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	O AIKON está se conectando ao servidor; leva alguns segundos. Se o telefone pedir acesso à rede, permita.
+Heimdall is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	O Heimdall está se conectando ao servidor; leva alguns segundos. Se o telefone pedir acesso à rede, permita.
 Buy a code	Comprar um código
 No code? Centre key: try for free, a few messages with one model.\n\nHave a code? Type its 16 digits with the number keys.	Sem código? Tecla central: teste grátis, algumas mensagens com um modelo.\n\nTem um código? Digite os 16 dígitos com as teclas numéricas.
 Type the 16-digit credit code with the number keys.	Digite o código de crédito de 16 dígitos com as teclas numéricas.

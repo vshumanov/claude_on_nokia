@@ -1,4 +1,4 @@
-# AIKON UI, Turkish (tr). Line: English key, TAB, translation.
+# Heimdall UI, Turkish (tr). Line: English key, TAB, translation.
 To-do: 	Yapılacak: 
 Calendar: 	Takvim: 
 Save	Kaydet
@@ -123,7 +123,7 @@ Choose 'Retry' in a moment; it asks about the same request and is not charged ag
 Busy	Meşgul
 Another request is running	Başka bir istek sürüyor
 Choose 'Retry' in a moment.	Biraz sonra 'Tekrar dene' seçin.
-The relay got no answer from the AIKON server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	Aracı sunucu AIKON sunucusundan yanıt alamadı ({0}). 'Tekrar dene' aynı isteği sorar; {1} ikinci kez çağrılmaz.
+The relay got no answer from the Heimdall server ({0}). 'Retry' asks about the same request; it is not sent to {1} twice.	Aracı sunucu Heimdall sunucusundan yanıt alamadı ({0}). 'Tekrar dene' aynı isteği sorar; {1} ikinci kez çağrılmaz.
 Limit reached	Kullanım sınırı
 Daily limit reached. Try again tomorrow (UTC).	Kullanım sınırına ulaşıldı. Yarın (UTC) tekrar deneyin.
 Unknown result	Sonuç belirsiz
@@ -196,7 +196,7 @@ This phone does not let apps use the camera or files.	Bu telefon uygulamaların 
 What is in this photo?	Bu fotoğrafta ne var?
 This phone does not let apps record audio.	Bu telefon uygulamaların ses kaydetmesini desteklemiyor.
 Check, then send	Kontrol edip gönderin
-AIKON {0} will be downloaded. The phone asks to install it and AIKON closes; your settings and pairing are kept.	AIKON {0} indirilecek. Telefon kurulumu soracak ve AIKON kapanacak; ayarların ve eşleşmen korunur.
+Heimdall {0} will be downloaded. The phone asks to install it and Heimdall closes; your settings and pairing are kept.	Heimdall {0} indirilecek. Telefon kurulumu soracak ve Heimdall kapanacak; ayarların ve eşleşmen korunur.
 The phone could not open the link. Open this in the browser: 	Telefon bağlantıyı açamadı. Tarayıcıda şunu açın: 
 Message	Mesaj
 Message with a photo	Fotoğraflı mesaj
@@ -397,7 +397,7 @@ Start fresh	Temiz bir sayfa aç
 Replies on the phone, offline	Telefondaki yanıtlar, internetsiz
 Can we reach the server?	Sunucuya ulaşıyor muyuz?
 Text size, look, sound, language	Yazı boyutu, görünüm, ses, dil
-What is AIKON?	AIKON nedir?
+What is Heimdall?	Heimdall nedir?
 See you soon	Görüşmek üzere
 Balance, add a code, buy	Bakiye, kod gir, kredi al
 Select	Seç
@@ -551,7 +551,7 @@ Step by step, at most 5 steps: how do I 	En fazla 5 adımda anlat, nasıl yapıl
 Roast this phone. It's an old Nokia and it's talking to you.	Bu telefonu roastla. Eski bir Nokia ve şu an seninle konuşuyor.
 The free trial works with {0} only, so this chat now uses it. Your message is kept as a draft: send it again. A credit code opens every model (main menu > Credits).	Ücretsiz deneme yalnızca {0} ile çalışır; bu sohbet artık onu kullanıyor. Mesajın taslakta duruyor, yeniden gönder. Kredi kodu yükleyince tüm modeller açılır (Ana menü > Kredi).
 Connecting	Bağlanıyor
-AIKON is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	AIKON sunucusuna bağlanıyor; birkaç saniye sürer. Telefon ağ erişimini sorarsa izin ver.
+Heimdall is connecting to its server; this takes a few seconds. If the phone asks about network access, allow it.	Heimdall sunucusuna bağlanıyor; birkaç saniye sürer. Telefon ağ erişimini sorarsa izin ver.
 Buy a code	Kod satın al
 No code? Centre key: try for free, a few messages with one model.\n\nHave a code? Type its 16 digits with the number keys.	Kodun yok mu? Orta tuş: ücretsiz dene, tek modelle birkaç mesaj.\n\nKodun var mı? 16 hanesini tuşlarla yaz.
 Type the 16-digit credit code with the number keys.	16 haneli kredi kodunu tuşlarla yaz.

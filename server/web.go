@@ -8,7 +8,7 @@ package main
 //     mux; every other client (the Nokia sends no SNI) gets the private-CA
 //     certificate and the phone API, as before. The Host header must match
 //     the side the TLS handshake chose, else 421.
-//   - DOWNLOAD_DIR with ca.cer, AIKON.jad, AIKON.jar: the phone's browser
+//   - DOWNLOAD_DIR with ca.cer, Heimdall.jad, Heimdall.jar: the phone's browser
 //     gets a download page at https://PHONE_HOST/ and the app under /app/
 //     (the JAD's MIDlet-Jar-URL is made absolute on the way out).
 //   - HTTP_LISTEN: plain HTTP for one purpose only, the first step on a
@@ -162,7 +162,7 @@ func (s *server) webMux() http.Handler {
 			http.NotFound(w, r)
 			return
 		}
-		writeHTML(w, 200, "AIKON", "<h1>AIKON</h1><p>AI chat for Nokia S40 and S60 phones.</p>")
+		writeHTML(w, 200, "Heimdall", "<h1>Heimdall</h1><p>AI chat for Nokia S40 and S60 phones.</p>")
 	})
 	return logged(webHeaders(mux))
 }
@@ -187,7 +187,7 @@ func (w *webSide) phoneHostFor(r *http.Request) string {
 	return hostOnly(r.Host)
 }
 
-// appFile serves AIKON.jad / AIKON.jar from DOWNLOAD_DIR on the phone side.
+// appFile serves Heimdall.jad / Heimdall.jar from DOWNLOAD_DIR on the phone side.
 func (s *server) appFile(w http.ResponseWriter, r *http.Request) {
 	name := r.PathValue("file")
 	if s.web == nil || s.web.download == "" || !appFileRE.MatchString(name) {
@@ -233,7 +233,7 @@ func (w *webSide) appVersion() string {
 	if w == nil || w.download == "" {
 		return ""
 	}
-	b, err := os.ReadFile(filepath.Join(w.download, "AIKON.jad"))
+	b, err := os.ReadFile(filepath.Join(w.download, "Heimdall.jad"))
 	if err != nil {
 		return ""
 	}
@@ -276,8 +276,8 @@ func phoneLang(r *http.Request) string {
 
 // phoneTexts: the few texts of the phone pages, per language (keys in English).
 var phoneTexts = map[string]map[string]string{
-	"Download AIKON": {"tr": "AIKON'u indirin", "es": "Descargar AIKON", "pt": "Baixar o AIKON", "fr": "Télécharger AIKON",
-		"de": "AIKON herunterladen", "ru": "Скачать AIKON", "id": "Unduh AIKON"},
+	"Download Heimdall": {"tr": "Heimdall'u indirin", "es": "Descargar Heimdall", "pt": "Baixar o Heimdall", "fr": "Télécharger Heimdall",
+		"de": "Heimdall herunterladen", "ru": "Скачать Heimdall", "id": "Unduh Heimdall"},
 	"Answer Yes when the phone asks to install it.": {"tr": "Telefon kurmak isteyip istemediğinizi sorunca Evet deyin.",
 		"es": "Responde Sí cuando el teléfono pregunte si quieres instalarlo.",
 		"pt": "Responda Sim quando o celular perguntar se deseja instalar.",
@@ -347,8 +347,8 @@ func (s *server) phonePage(w http.ResponseWriter, r *http.Request) {
 	lang := phoneLang(r)
 	host := html.EscapeString(s.web.phoneHostFor(r))
 	w.Header().Set("Vary", "Accept-Language")
-	writeHTML(w, 200, "AIKON", "<h1>AIKON</h1>"+
-		"<p><a href=\"https://"+host+"/app/AIKON.jad\">"+phoneT(lang, "Download AIKON")+"</a></p>"+
+	writeHTML(w, 200, "Heimdall", "<h1>Heimdall</h1>"+
+		"<p><a href=\"https://"+host+"/app/Heimdall.jad\">"+phoneT(lang, "Download Heimdall")+"</a></p>"+
 		"<p>"+phoneT(lang, "Answer Yes when the phone asks to install it.")+"</p>"+phoneLangLine())
 }
 
@@ -368,10 +368,10 @@ func (s *server) httpHandler() http.Handler {
 			fp = "<p>SHA-1: " + s.web.caSHA1 + "</p>"
 		}
 		w.Header().Set("Vary", "Accept-Language")
-		writeHTML(w, 200, "AIKON", "<h1>AIKON</h1>"+
+		writeHTML(w, 200, "Heimdall", "<h1>Heimdall</h1>"+
 			"<p>1. <a href=\"http://"+host+"/ca.cer\">"+phoneT(lang, "Save the certificate")+"</a></p>"+
 			"<p>"+save+"</p>"+fp+
-			"<p>2. <a href=\"https://"+host+"/app/AIKON.jad\">"+phoneT(lang, "Download AIKON")+"</a></p>"+phoneLangLine())
+			"<p>2. <a href=\"https://"+host+"/app/Heimdall.jad\">"+phoneT(lang, "Download Heimdall")+"</a></p>"+phoneLangLine())
 	})
 	mux.HandleFunc("GET /ca.cer", func(w http.ResponseWriter, r *http.Request) {
 		b, err := os.ReadFile(filepath.Join(s.web.download, "ca.cer"))
